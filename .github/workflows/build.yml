@@ -1,0 +1,38 @@
+name: Build APK from zip
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unzip project
+        run: |
+          unzip -o ResourceSearch-v2.zip -d src
+          ls -la src/ResourceSearch
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Build Debug APK
+        working-directory: src/ResourceSearch
+        run: gradle assembleDebug
+
+      - name: Copy APK
+        run: cp src/ResourceSearch/app/build/outputs/apk/debug/app-debug.apk ResourceSearch-debug.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ResourceSearch-debug
+          path: ResourceSearch-debug.apk
