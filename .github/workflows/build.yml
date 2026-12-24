@@ -13,7 +13,7 @@ jobs:
 
       - name: Unzip project
         run: |
-          unzip -o ResourceSearch-v2.zip -d src
+          unzip -0 ResourceSearch-v2.3.zip -d src
           ls -la src/ResourceSearch
 
       - uses: actions/setup-java@v4
